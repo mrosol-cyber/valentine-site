@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Special</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { min-height: 100vh; background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #ff8a80 100%); font-family: Georgia, serif; overflow-x: hidden; position: relative; }
+        .hearts-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .heart { position: absolute; font-size: 20px; animation: floatHeart linear infinite; opacity: 0.7; }
+        @keyframes floatHeart { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.7; } 90% { opacity: 0.7; } 100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+        .container { position: relative; z-index: 10; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        .main-heart { font-size: 120px; animation: pulse 1.5s ease-in-out infinite; text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 60px rgba(255, 107, 157, 0.6), 0 0 90px rgba(255, 107, 157, 0.4); margin-bottom: 30px; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        h1 { font-size: 3.5rem; color: white; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); margin-bottom: 20px; animation: fadeInUp 1s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .message { font-size: 1.5rem; color: #fff5f5; max-width: 600px; line-height: 1.8; margin-bottom: 40px; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); animation: fadeInUp 1.5s ease-out; }
+        .question-section { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); border-radius: 20px; padding: 40px; margin: 30px 0; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); animation: fadeInUp 2s ease-out; }
+        .big-question { font-size: 2.5rem; color: white; margin-bottom: 30px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }
+        .buttons-container { display: flex; gap: 30px; justify-content: center; align-items: center; flex-wrap: wrap; min-height: 100px; }
+        .btn { padding: 20px 40px; font-size: 1.5rem; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+        .btn-yes { background: linear-gradient(135deg, #ff6b6b, #ee5a5a); color: white; }
+        .btn-yes:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5); }
+        .btn-no { background: linear-gradient(135deg, #a8a8a8, #888888); color: white; }
+        .btn-no:hover { transform: scale(0.95); }
+        .success-message { display: none; text-align: center; animation: celebrate 0.5s ease-out; }
+        @keyframes celebrate { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .success-heart { font-size: 150px; animation: successPulse 0.5s ease-out infinite; }
+        @keyframes successPulse { 0%, 100% { transform: scale(1) rotate(-10deg); } 50% { transform: scale(1.2) rotate(10deg); } }
+        .success-text { font-size: 3rem; color: white; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); margin-top: 20px; }
+        .success-subtext { font-size: 1.5rem; color: #fff5f5; margin-top: 15px; }
+        .confetti { position: fixed; width: 10px; height: 10px; background: #f0f; animation: confettiFall linear infinite; }
+        @keyframes confettiFall { 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+        .sparkle { position: fixed; width: 4px; height: 4px; background: white; border-radius: 50%; animation: sparkle 1.5s ease-in-out infinite; }
+        @keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+        @media (max-width: 768px) { h1 { font-size: 2.5rem; } .message { font-size: 1.2rem; } .big-question { font-size: 1.8rem; } .btn { padding: 15px 30px; font-size: 1.2rem; } .main-heart { font-size: 80px; } }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    <div class="container">
+        <div class="main-heart">💖</div>
+        <h1>Happy Valentine's Day!</h1>
+        <div class="message">Every moment with you feels like a beautiful dream. You make my heart skip a beat and my face light up with joy. Today, I want to ask you something special...</div>
+        <div class="question-section" id="questionSection">
+            <div class="big-question">Will you be my Valentine forever? 💕</div>
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesBtn">Yes! 💖</button>
+                <button class="btn btn-no" id="noBtn">No 😢</button>
+            </div>
+        </div>
+        <div class="success-message" id="successMessage">
+            <div class="success-heart">💕</div>
+            <div class="success-text">YES! Forever & Always! 💖</div>
+            <div class="success-subtext">You just made me the happiest person alive!</div>
+        </div>
+    </div>
+    <script>
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💖','💕','💗','💓','💝','❤️','💘'];
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(heart);
+            }
+        }
+        function createSparkles() {
+            for (let i = 0; i < 50; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(sparkle);
+            }
+        }
+        function createConfetti() {
+            const colors = ['#ff6b9d','#ff8a80','#ffc107','#4caf50','#2196f3','#9c27b0'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                document.body.appendChild(confetti);
+            }
+        }
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            createConfetti();
+        });
+        let yesButtonSize = 1;
+        let noButtonClicks = 0;
+        document.getElementById('noBtn').addEventListener('click', function() {
+            noButtonClicks++;
+            yesButtonSize += 0.5;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            yesBtn.style.transform = 'scale(' + yesButtonSize + ')';
+            yesBtn.style.padding = (20 * yesButtonSize) + 'px ' + (40 * yesButtonSize) + 'px';
+            yesBtn.style.fontSize = (1.5 * yesButtonSize) + 'rem';
+            const noScale = Math.max(0.3, 1 - noButtonClicks * 0.15);
+            noBtn.style.transform = 'scale(' + noScale + ')';
+            noBtn.style.opacity = noScale;
+            const noTexts = ['No 😢','Are you sure? 😢','Really? 😢','Think again! 😢','Please? 😢','Last chance! 😢'];
+            if (noButtonClicks < noTexts.length) { noBtn.textContent = noTexts[noButtonClicks]; }
+            if (noButtonClicks >= 6) { noBtn.style.display = 'none'; }
+        });
+        createHearts();
+        createSparkles();
+    </script>
+</body>
+</html>
+by Mr Rosoli 🇬🇧
